@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microprocessors Lecture Summary & Quiz</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary-card {
+            background: var(--light);
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .summary-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .quiz-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+        }
+        
+        .options {
+            margin-top: 10px;
+            margin-left: 40px;
+        }
+        
+        .option {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .option:hover {
+            background: #f0f8ff;
+        }
+        
+        .option.selected {
+            background: #d4edda;
+            border-left: 4px solid var(--success);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .correct-answer {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .incorrect-answer {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Microprocessors Lecture Summary</h1>
+            <p class="subtitle">Comprehensive overview of microprocessor evolution and characteristics</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="content-section">
+            <h2>Lecture Summary</h2>
+            <p>This lecture covers the evolution of microprocessors from early models to modern architectures, highlighting key characteristics, improvements, and applications.</p>
+            
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Pentium Processor Evolution</h3>
+                    <p>The Pentium family evolved through several generations with increasing clock speeds (from 60MHz to 1GHz), larger caches (from 8KB to 256KB), and wider data buses (up to 64 bits).</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Cache Memory Improvements</h3>
+                    <p>Cache sizes increased significantly across generations: from 8KB in early models to 16KB instruction and data caches, and eventually to multi-level cache architectures with L2 caches up to 512KB.</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Memory System Expansion</h3>
+                    <p>Memory addressing capabilities grew from 4GB to 64GB, with data transfer speeds increasing to match processor capabilities.</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Multi-core Technology</h3>
+                    <p>Modern processors like Core 2 introduced multiple cores, allowing parallel processing and significantly improved performance for multitasking.</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>SATA Interface</h3>
+                    <p>Serial ATA (SATA) provides a bus interface for connecting host bus adapters to mass storage devices like hard drives and optical drives.</p>
+                </div>
+                
+                <div class="summary-card">
+                    <h3>Microprocessor Functions</h3>
+                    <p>Microprocessors execute billions of instructions per second, handle data transfer between components, and perform arithmetic and logical operations.</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Microprocessor vs Microcontroller</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Microprocessor (MP)</th>
+                    <th>Microcontroller (MC)</th>
+                </tr>
+                <tr>
+                    <td>Acts as the heart of a computer system</td>
+                    <td>Acts as the heart of an embedded system</td>
+                </tr>
+                <tr>
+                    <td>Memory and I/O components connected externally</td>
+                    <td>Memory and I/O components present internally</td>
+                </tr>
+                <tr>
+                    <td>Circuit is more complex due to external connections</td>
+                    <td>Circuit is less complex with on-chip components</td>
+                </tr>
+                <tr>
+                    <td>Fewer registers, operations are memory-based</td>
+                    <td>More registers, easier programming</td>
+                </tr>
+                <tr>
+                    <td>Mainly used in personal computers</td>
+                    <td>Mainly used in appliances (washing machines, ACs, etc.)</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section class="quiz-section">
+            <h2>Microprocessors Quiz</h2>
+            <p>Test your knowledge with these 30 questions about microprocessors. Select the best answer for each question.</p>
+            
+            <div id="quiz-container">
+                <!-- Questions will be inserted here by JavaScript -->
+            </div>
+            
+            <button id="submit-btn" class="btn">Submit Answers</button>
+            
+            <div id="results" class="results">
+                <div class="score">Your Score: <span id="score-value">0</span>/30</div>
+                <div id="detailed-results"></div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Microprocessors Lecture Summary & Quiz | Created by Ebrahim elghazaly</p>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz questions and answers
+        const quizData = [
+            {
+                question: "What was the clock frequency range mentioned for Pentium processors?",
+                options: ["10-60 MHz", "60-233 MHz", "100-500 MHz", "500-1000 MHz"],
+                correct: 1
+            },
+            {
+                question: "How did the code size change from 80486 to Pentium?",
+                options: ["Decreased to 4KB", "Remained at 8KB", "Increased to 16KB", "Increased to 32KB"],
+                correct: 2
+            },
+            {
+                question: "What was the cache size in early Pentium processors?",
+                options: ["4KB", "8KB", "16KB", "32KB"],
+                correct: 1
+            },
+            {
+                question: "How wide was the data bus in Pentium processors?",
+                options: ["16 bits", "32 bits", "64 bits", "128 bits"],
+                correct: 2
+            },
+            {
+                question: "What was the transistor count in Pentium P-3?",
+                options: ["5 million", "10 million", "21 million", "42 million"],
+                correct: 2
+            },
+            {
+                question: "What clock frequencies were mentioned for Pentium P-3?",
+                options: ["100 & 133 MHz", "133 & 166 MHz", "150 & 166 MHz", "166 & 200 MHz"],
+                correct: 2
+            },
+            {
+                question: "What was the size of Level 2 cache in Pentium P-3?",
+                options: ["128KB", "256KB", "512KB", "1MB"],
+                correct: 1
+            },
+            {
+                question: "How many execution engines did Pentium P-3 have?",
+                options: ["1", "2", "3", "5"],
+                correct: 2
+            },
+            {
+                question: "What memory system size could Pentium P-6 address?",
+                options: ["1GB", "4GB", "16GB", "64GB"],
+                correct: 3
+            },
+            {
+                question: "When were Pentium II and Pentium X-EoM introduced?",
+                options: ["1995", "1997", "1999", "2001"],
+                correct: 1
+            },
+            {
+                question: "What was different about Pentium II's physical design?",
+                options: ["Used a cartridge instead of integrated circuit", "Was smaller than previous models", "Had no external cache", "Used a different socket type"],
+                correct: 0
+            },
+            {
+                question: "What was the maximum clock frequency mentioned for Pentium III?",
+                options: ["500 MHz", "750 MHz", "1 GHz", "1.5 GHz"],
+                correct: 2
+            },
+            {
+                question: "What architecture did Pentium 4 and Core 2 use?",
+                options: ["P5", "P6", "NetBurst", "Core"],
+                correct: 2
+            },
+            {
+                question: "What was the clock speed range for Core 2 processors?",
+                options: ["1.8-2.4 GHz", "2.4-3.2 GHz", "3.0-4.0 GHz", "Up to 5 GHz"],
+                correct: 3
+            },
+            {
+                question: "What key feature did Core 2 processors introduce?",
+                options: ["Integrated graphics", "Multiple cores", "Hyper-threading", "On-die memory controller"],
+                correct: 1
+            },
+            {
+                question: "What is SATA used for?",
+                options: ["Connecting processors to memory", "Connecting host bus adapters to storage devices", "Connecting processors to graphics cards", "Network connectivity"],
+                correct: 1
+            },
+            {
+                question: "What does CPU stand for?",
+                options: ["Central Processing Unit", "Computer Processing Unit", "Central Processor Unit", "Computer Processor Unit"],
+                correct: 0
+            },
+            {
+                question: "What is the main function of a microprocessor?",
+                options: ["Store data", "Execute instructions", "Display graphics", "Manage power"],
+                correct: 1
+            },
+            {
+                question: "How many instructions can modern microprocessors execute per second?",
+                options: ["Thousands", "Millions", "Billions", "Trillions"],
+                correct: 2
+            },
+            {
+                question: "What buses are part of a computer system according to the block diagram?",
+                options: ["Address, Data, and Control buses", "Power, Data, and Clock buses", "Input, Output, and System buses", "Memory, I/O, and Peripheral buses"],
+                correct: 0
+            },
+            {
+                question: "What is the key difference between a microprocessor and a microcontroller?",
+                options: ["Microprocessors are faster", "Microcontrollers have integrated memory and I/O", "Microprocessors are cheaper", "Microcontrollers are used only in computers"],
+                correct: 1
+            },
+            {
+                question: "Where are microcontrollers typically used?",
+                options: ["Personal computers", "Servers", "Washing machines and air conditioners", "Gaming consoles"],
+                correct: 2
+            },
+            {
+                question: "Why are microprocessor circuits more complex than microcontroller circuits?",
+                options: ["They have more transistors", "They require external memory and I/O connections", "They run at higher clock speeds", "They support more instruction sets"],
+                correct: 1
+            },
+            {
+                question: "What advantage do microcontrollers have regarding registers?",
+                options: ["They have fewer registers", "They have more registers making programming easier", "They have specialized registers for graphics", "They have no registers"],
+                correct: 1
+            },
+            {
+                question: "What was the cache configuration in 816DX processors?",
+                options: ["8KB L1 cache", "16KB L1 cache", "32KB L1 cache", "64KB L1 cache"],
+                correct: 2
+            },
+            {
+                question: "What does ROM stand for in computer systems?",
+                options: ["Random Operation Memory", "Read-Only Memory", "Rapid Operation Module", "Read-Optimized Memory"],
+                correct: 1
+            },
+            {
+                question: "What does RAM stand for in computer systems?",
+                options: ["Random Access Memory", "Rapid Access Module", "Readily Available Memory", "Random Allocation Memory"],
+                correct: 0
+            },
+            {
+                question: "What was the 'new direction for Intel' mentioned in the lecture?",
+                options: ["Moving to mobile processors", "Pentium II's different physical design", "Focusing on embedded systems", "Developing quantum computers"],
+                correct: 1
+            },
+            {
+                question: "What was the codename for Pentium III's architecture?",
+                options: ["P5", "P6", "NetBurst", "Katmai"],
+                correct: 1
+            },
+            {
+                question: "What technology allowed Pentium processors to execute multiple instructions?",
+                options: ["Multi-threading", "Superscalar architecture", "Pipelining", "Out-of-order execution"],
+                correct: 1
+            }
+        ];
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizContainer = document.getElementById('quiz-container');
+            const submitButton = document.getElementById('submit-btn');
+            const resultsContainer = document.getElementById('results');
+            const scoreValue = document.getElementById('score-value');
+            const detailedResults = document.getElementById('detailed-results');
+            
+            // Create quiz questions
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                const questionText = document.createElement('p');
+                questionText.innerHTML = `<span class="question-number">${index + 1}</span> ${questionData.question}`;
+                questionElement.appendChild(questionText);
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                questionData.options.forEach((option, optionIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.textContent = option;
+                    optionElement.dataset.optionIndex = optionIndex;
+                    optionElement.addEventListener('click', function() {
+                        // Remove selected class from all options in this question
+                        const allOptions = this.parentElement.querySelectorAll('.option');
+                        allOptions.forEach(opt => opt.classList.remove('selected'));
+                        
+                        // Add selected class to clicked option
+                        this.classList.add('selected');
+                        
+                        // Store the selected answer
+                        questionData.selected = optionIndex;
+                    });
+                    
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                questionElement.appendChild(optionsContainer);
+                quizContainer.appendChild(questionElement);
+            });
+            
+            // Submit button event listener
+            submitButton.addEventListener('click', function() {
+                let score = 0;
+                detailedResults.innerHTML = '';
+                
+                quizData.forEach((questionData, index) => {
+                    const resultElement = document.createElement('div');
+                    resultElement.style.marginBottom = '10px';
+                    resultElement.style.padding = '8px';
+                    resultElement.style.borderRadius = '5px';
+                    
+                    if (questionData.selected === questionData.correct) {
+                        score++;
+                        resultElement.innerHTML = `<span class="correct-answer">Q${index + 1}: Correct!</span>`;
+                        resultElement.style.backgroundColor = '#d4edda';
+                    } else {
+                        resultElement.innerHTML = `<span class="incorrect-answer">Q${index + 1}: Incorrect. Correct answer: ${questionData.options[questionData.correct]}</span>`;
+                        resultElement.style.backgroundColor = '#f8d7da';
+                    }
+                    
+                    detailedResults.appendChild(resultElement);
+                });
+                
+                scoreValue.textContent = score;
+                resultsContainer.style.display = 'block';
+                
+                // Scroll to results
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
